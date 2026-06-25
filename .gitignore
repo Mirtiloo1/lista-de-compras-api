@@ -6,6 +6,7 @@ target/
 *.class
 *.jar
 .env
+docker-compose.yml
 
 ### STS ###
 .apt_generated
