@@ -9,6 +9,7 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: listinha3323
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      JWT_SECRET: 6xpBVHwF2gwRaeDxfrNcUgNbfXEKLQcrk9wnym6liV0=
     depends_on:
       - db
 
