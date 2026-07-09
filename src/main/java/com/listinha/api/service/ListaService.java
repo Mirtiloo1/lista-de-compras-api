@@ -4,8 +4,11 @@ import com.listinha.api.dto.ListaDTO;
 import com.listinha.api.dto.ListaResponseDTO;
 import com.listinha.api.model.Lista;
 import com.listinha.api.model.Usuario;
+import com.listinha.api.repository.ItemRepository;
 import com.listinha.api.repository.ListaRepository;
 import com.listinha.api.repository.UsuarioRepository;
+
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +19,7 @@ import java.util.List;
 public class ListaService {
 
     private final ListaRepository listaRepository;
+    private final ItemRepository itemRepository;
     private final UsuarioRepository usuarioRepository;
 
     public ListaResponseDTO criar (ListaDTO dto, String email){
@@ -30,6 +34,12 @@ public class ListaService {
         return toResponse(lista);
     }
 
+    public ListaResponseDTO pegarNome (Long id){
+        Lista lista = listaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Lista não encontrada"));
+            return toResponse(lista);
+    }
+
     public List<ListaResponseDTO> listar (String email){
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
@@ -38,6 +48,7 @@ public class ListaService {
                 .map(this::toResponse)
                 .toList();
     }
+    @Transactional
     public void deletar (Long id, String email){
         Lista lista = listaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Lista não encontrada"));
@@ -45,6 +56,7 @@ public class ListaService {
         if (!lista.getUsuario().getEmail().equals(email)) {
             throw new RuntimeException("Sem permissão");
         }
+        itemRepository.deleteByListaId(id);
         listaRepository.delete(lista);
     }
     private ListaResponseDTO toResponse(Lista lista) {

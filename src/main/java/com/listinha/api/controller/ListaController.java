@@ -24,6 +24,13 @@ public class ListaController {
         return ResponseEntity.ok(listaService.criar(dto, email));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<ListaResponseDTO> mostrarNome(
+         @PathVariable Long id,
+            @AuthenticationPrincipal String email) {
+        return ResponseEntity.ok(listaService.pegarNome(id));
+    }
+
     @GetMapping
     public ResponseEntity<List<ListaResponseDTO>> listar(
             @AuthenticationPrincipal String email) {

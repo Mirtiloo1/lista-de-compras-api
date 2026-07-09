@@ -32,6 +32,12 @@ public class UsuarioService {
         return response;
     }
 
+    public String buscaNomeUsuario(String email){
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+            return usuario.getNome();
+    }
+
     public String login(LoginDTO dto) {
         Usuario usuario = usuarioRepository.findByEmail(dto.getEmail())
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
