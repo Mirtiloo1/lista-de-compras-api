@@ -35,6 +35,14 @@ public class ItemController {
         return ResponseEntity.ok(itemService.marcarPego(itemId));
     }
 
+    @PatchMapping("/{itemId}/editar")
+    public ResponseEntity<ItemResponseDTO> editarItem(
+            @PathVariable Long listaId,
+            @PathVariable Long itemId,
+            @RequestBody ItemDTO dto) {
+        return ResponseEntity.ok(itemService.editar(listaId, itemId, dto));
+    }
+
     @DeleteMapping("/{itemId}")
     public ResponseEntity<Void> deletar(@PathVariable Long itemId) {
         itemService.deletar(itemId);

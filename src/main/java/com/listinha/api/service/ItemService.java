@@ -32,6 +32,23 @@ public class ItemService {
         return toResponse(item);
     }
 
+    public ItemResponseDTO editar(Long listaId, Long itemId, ItemDTO dto){
+        Item item = itemRepository.findById(itemId)
+                .orElseThrow(() -> new RuntimeException("Item não encontrado"));
+
+        item.setNome(dto.getNome());
+        item.setQuantidade(dto.getQuantidade() != null ? dto.getQuantidade(): 1);
+        item.setPreco(dto.getPreco());
+        
+        if(!item.getLista().getId().equals(listaId)){
+            throw new RuntimeException("Operação negada: Este item não pertence a esta lista");
+        }
+
+        itemRepository.save(item);
+        return toResponse(item);
+
+    }
+
     public List<ItemResponseDTO> listar(Long listaId) {
         return itemRepository.findByListaId(listaId)
                 .stream()
