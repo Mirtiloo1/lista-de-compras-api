@@ -19,6 +19,11 @@ public class UsuarioService {
     private final JwtService jwtService;
 
     public UsuarioResponseDTO cadastrar (UsuarioDTO dto) {
+
+        if(usuarioRepository.findByEmail(dto.getEmail()).isPresent()){
+            throw new RuntimeException("Este e-mail já está em uso.");
+        }
+
         Usuario usuario = new Usuario();
         usuario.setNome(dto.getNome());
         usuario.setEmail(dto.getEmail());

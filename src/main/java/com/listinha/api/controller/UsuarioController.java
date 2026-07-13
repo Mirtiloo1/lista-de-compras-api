@@ -4,6 +4,8 @@ import com.listinha.api.dto.LoginDTO;
 import com.listinha.api.dto.UsuarioDTO;
 import com.listinha.api.dto.UsuarioResponseDTO;
 import com.listinha.api.service.UsuarioService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -20,7 +22,7 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @PostMapping("/cadastrar")
-    public ResponseEntity<UsuarioResponseDTO> cadastrar(@RequestBody UsuarioDTO dto) {
+    public ResponseEntity<UsuarioResponseDTO> cadastrar(@Valid @RequestBody UsuarioDTO dto) {
         return ResponseEntity.ok(usuarioService.cadastrar(dto));
     }
 
